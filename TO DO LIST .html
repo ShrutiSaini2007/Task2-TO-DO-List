@@ -1,0 +1,62 @@
+<html>
+    <head>
+      <title>My task 2</title>
+<style>
+body{
+background-color:powderblue;
+color:red;
+}
+div{
+background-color:black;
+color:red;
+height:90px;
+box-shadow:6px 6px 6px pink;
+margin-left:180px;
+margin-right:180px;
+border-radius:10px;
+justify-content:center;
+}
+
+</style>
+    </head>
+    <body>
+       <div align="center">
+          <h1>To-Do List</h1>
+          <input type="text" id="task" placeholder="ENTER">
+          <button id="btn">Add</button>
+<ul id="unorderlist">
+</ul>
+</div>
+<script>
+let n=document.getElementById('btn')
+n.addEventListener('click',function() {
+const input=document.getElementById('task');
+const taskText=input.value;
+if(taskText!== ' '){
+const unorder=document.getElementById('unorderlist');
+const list=document.createElement('li');
+list.textContent=taskText;
+unorder.appendChild(list);
+input.value=' ' ;
+
+
+const del=document.createElement('button');
+del.textContent="Delete";
+del.style.backgroundColor="red";
+list.appendChild(del);
+del.addEventListener('click',function() {
+const ele=event.target.parentElement;
+unorder.removeChild(ele);
+list.appendChild(del);}
+);
+}
+else{
+alert("ENTER THE TASK VALUE");
+}
+});
+</script>
+   </body>
+
+
+
+
